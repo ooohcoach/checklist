@@ -3,371 +3,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>효과주의 마인드 체크리스트 — 케이코칭컴퍼니</title>
-<meta property="og:title" content="효과주의 마인드 체크리스트">
-<meta property="og:description" content="솔로프레너 자가진단 — 지금 내가 가진 것에서 시작하고 있나요?">
+<title>케이코칭컴퍼니 — 솔로프레너 자가진단</title>
+<meta property="og:title" content="케이코칭컴퍼니 솔로프레너 자가진단">
+<meta property="og:description" content="효과주의 마인드 체크리스트 + 밤 루틴 체크리스트">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body {
-    background: #0d0d0d;
-    min-height: 100vh;
-    display: flex; justify-content: center;
-    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
-    padding: 40px 16px 80px;
+  :root {
+    --bg: #080810;
+    --card: #0f0f18;
+    --border: #1a1a28;
+    --border2: #252535;
+    --text1: #f0ece4;
+    --text2: #5a6070;
+    --text3: #3a4050;
+    --accent: #5ba4b1;
+    --accent2: rgba(91,164,177,0.12);
+    --accent3: rgba(91,164,177,0.06);
+    --gold: #c8a87a;
+    --gold2: rgba(200,168,122,0.12);
+    --gold3: rgba(200,168,122,0.06);
+    --checked-bg: rgba(91,164,177,0.08);
+    --checked-border: rgba(91,164,177,0.35);
+    --checked-text: #a1cbd3;
+    --danger: #c87878;
+    --warn: #c8a87a;
+    --success: #5ba4b1;
+    --perfect: #3dbdbd;
   }
 
-  .wrap {
-    width: 100%; max-width: 560px;
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
   }
 
   /* 헤더 */
-  .header {
-    text-align: center; margin-bottom: 36px;
+  .site-header {
+    text-align: center;
+    padding: 56px 24px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
   }
-  .header .tag {
-    display: inline-block;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-    color: #5ba4b1; border: 1px solid rgba(91,164,177,0.35);
-    padding: 5px 14px; margin-bottom: 18px;
+  .site-header::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,164,177,0.06) 0%, transparent 70%);
+    pointer-events: none;
   }
-  .header h1 {
-    font-size: 26px; font-weight: 900; color: #f0ece4;
-    line-height: 1.45; margin-bottom: 10px; word-break: keep-all;
+  .logo {
+    font-size: 11px; letter-spacing: 0.3em; color: var(--accent);
+    font-weight: 700; margin-bottom: 16px; display: block;
   }
-  .header h1 em { color: #5ba4b1; font-style: normal; }
-  .header p {
-    font-size: 14px; color: #3a6060; font-weight: 300; line-height: 1.8;
-    word-break: keep-all;
+  .site-header h1 {
+    font-size: 28px; font-weight: 900; color: var(--text1);
+    line-height: 1.4; margin-bottom: 12px; word-break: keep-all;
+  }
+  .site-header h1 em { color: var(--accent); font-style: normal; }
+  .site-header p {
+    font-size: 14px; color: var(--text2); line-height: 1.8; word-break: keep-all;
   }
 
-  /* 점수 박스 */
-  .score-box {
-    background: #111; border: 1px solid #1e2e30;
-    padding: 20px 24px; margin-bottom: 28px;
-    display: flex; justify-content: space-between; align-items: center;
+  /* 탭 네비 */
+  .tab-nav {
+    display: flex; max-width: 640px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
   }
-  .score-box .s-label { font-size: 13px; color: #3a6060; font-weight: 300; }
-  .score-box .s-num {
-    font-size: 32px; font-weight: 900; color: #5ba4b1;
-    transition: color 0.3s;
+  .tab-btn {
+    flex: 1; padding: 16px 12px; background: none; border: none;
+    font-size: 13px; font-weight: 600; color: var(--text3);
+    cursor: pointer; letter-spacing: 0.04em;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.15s; word-break: keep-all;
   }
-  .score-box .s-status {
-    font-size: 12px; color: #2a4040; margin-top: 2px; text-align: right;
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--text2); }
+
+  /* 탭 콘텐츠 */
+  .tab-content { display: none; max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+  .tab-content.active { display: block; }
+
+  /* 공통 섹션 헤더 */
+  .sec-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 24px;
   }
+  .sec-header h2 { font-size: 20px; font-weight: 900; color: var(--text1); word-break: keep-all; }
+  .sec-header h2 em { color: var(--accent); font-style: normal; }
+  .sec-header .h2-gold em { color: var(--gold); }
+  .sec-header p { font-size: 12px; color: var(--text3); margin-top: 4px; word-break: keep-all; }
+  .score-display { text-align: right; flex-shrink: 0; margin-left: 12px; }
+  .score-display .s-num { font-size: 28px; font-weight: 900; color: var(--accent); }
+  .score-display .s-total { font-size: 14px; color: var(--text3); }
+  .score-display .s-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* 진행 바 */
+  .prog { height: 3px; background: var(--border); margin-bottom: 24px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s; }
+  .prog-fill.gold { background: var(--gold); }
 
   /* 섹션 레이블 */
-  .section-label {
-    display: flex; align-items: center; gap: 8px;
+  .sec-label {
     font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-    color: #5ba4b1; margin: 24px 0 12px;
-    padding-bottom: 10px; border-bottom: 1px solid #1a2a2a;
+    color: var(--accent); padding: 8px 0 8px;
+    border-bottom: 1px solid var(--border); margin: 16px 0 8px;
+    display: flex; align-items: center; gap: 6px;
   }
-  .section-label .s-icon { font-size: 14px; opacity: 0.7; }
+  .sec-label.gold { color: var(--gold); }
 
   /* 체크 아이템 */
-  .check-item {
+  .c-item {
     display: flex; align-items: flex-start; gap: 14px;
-    padding: 14px 16px; margin-bottom: 8px;
-    background: #111; border: 1px solid #1a1a1a;
+    padding: 13px 15px; margin-bottom: 6px;
+    background: var(--card); border: 1px solid var(--border);
     cursor: pointer; transition: background 0.15s, border-color 0.15s;
     user-select: none;
   }
-  .check-item:hover { background: #141414; border-color: #1e2e30; }
-  .check-item.checked {
-    background: rgba(91,164,177,0.07);
-    border-color: rgba(91,164,177,0.3);
+  .c-item:hover { border-color: var(--border2); }
+  .c-item.checked {
+    background: var(--checked-bg);
+    border-color: var(--checked-border);
   }
+  .c-item.checked .c-text { color: var(--checked-text); }
+  .c-item.gold-checked {
+    background: var(--gold2);
+    border-color: rgba(200,168,122,0.35);
+  }
+  .c-item.gold-checked .c-text { color: #e0c898; }
 
-  .check-item input[type="checkbox"] {
+  .c-item input[type=checkbox] {
     appearance: none; -webkit-appearance: none;
-    width: 18px; height: 18px; flex-shrink: 0;
-    border: 1.5px solid #2a4040; background: transparent;
-    margin-top: 1px; cursor: pointer; position: relative;
-    transition: all 0.15s;
+    width: 17px; height: 17px; flex-shrink: 0;
+    border: 1.5px solid var(--border2); background: transparent;
+    margin-top: 1px; cursor: pointer; position: relative; transition: all 0.15s;
   }
-  .check-item input[type="checkbox"]:checked {
-    background: #5ba4b1; border-color: #5ba4b1;
+  .c-item input[type=checkbox]:checked {
+    background: var(--accent); border-color: var(--accent);
   }
-  .check-item input[type="checkbox"]:checked::after {
-    content: '✓';
-    position: absolute; top: 50%; left: 50%;
+  .c-item input[type=checkbox].gold-cb:checked {
+    background: var(--gold); border-color: var(--gold);
+  }
+  .c-item input[type=checkbox]:checked::after {
+    content: '✓'; position: absolute; top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 11px; color: #0d0d0d; font-weight: 900;
+    font-size: 10px; color: #0d0d0d; font-weight: 900;
   }
 
-  .check-item .item-text {
-    font-size: 14px; color: #4a7070; line-height: 1.65;
-    font-weight: 300; word-break: keep-all;
-    transition: color 0.15s;
-  }
-  .check-item.checked .item-text { color: #a1cbd3; }
+  .c-text { font-size: 14px; color: var(--text2); line-height: 1.6; word-break: keep-all; }
+  .c-text .c-sub { font-size: 12px; color: var(--text3); }
 
   /* 결과 박스 */
   .result-box {
-    margin-top: 28px; padding: 22px 24px;
-    border: 1px solid #1e2e30;
-    display: none;
-    transition: all 0.3s;
+    display: none; margin-top: 20px; padding: 18px 20px;
+    background: var(--card); border: 1px solid var(--border2);
   }
-  .result-box .r-label {
-    font-size: 10px; letter-spacing: 0.2em; color: #2a4040;
-    font-weight: 700; margin-bottom: 10px;
-  }
-  .result-box .r-title {
-    font-size: 18px; font-weight: 900; color: #f0ece4;
-    margin-bottom: 8px; word-break: keep-all;
-  }
-  .result-box .r-desc {
-    font-size: 14px; color: #3a6060; line-height: 1.85;
-    font-weight: 300; word-break: keep-all;
-  }
-  .result-box .r-action {
-    margin-top: 16px; padding-top: 16px;
-    border-top: 1px solid #1a2a2a;
-    font-size: 13px; color: #5ba4b1; font-weight: 400;
-    line-height: 1.75; word-break: keep-all;
-  }
-  .result-box .r-action strong { color: #a1cbd3; font-weight: 600; }
+  .result-box .r-lbl { font-size: 10px; letter-spacing: 0.2em; color: var(--text3); font-weight: 700; margin-bottom: 8px; }
+  .result-box .r-title { font-size: 16px; font-weight: 900; color: var(--text1); margin-bottom: 6px; word-break: keep-all; }
+  .result-box .r-desc { font-size: 13px; color: var(--text2); line-height: 1.8; word-break: keep-all; }
+  .result-box .r-tip { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text3); line-height: 1.75; word-break: keep-all; }
+  .result-box .r-tip strong { color: var(--accent); font-weight: 600; }
+  .result-box .r-tip.gold strong { color: var(--gold); }
 
-  /* 진행 바 */
-  .progress-bar {
-    height: 3px; background: #1a1a1a; margin-bottom: 28px; overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%; background: #5ba4b1;
-    width: 0%; transition: width 0.3s;
-  }
-
-  /* CTA */
-  .cta-section {
-    margin-top: 32px; padding-top: 28px;
-    border-top: 1px solid #1a2a2a; text-align: center;
-  }
-  .cta-section p {
-    font-size: 13px; color: #2a4040; margin-bottom: 14px; line-height: 1.8;
-    word-break: keep-all;
-  }
-  .cta-btn {
-    display: inline-block; padding: 13px 28px;
+  /* 버튼 */
+  .btn-row { display: flex; gap: 8px; margin-top: 20px; }
+  .btn-primary {
+    flex: 1; padding: 12px; background: none;
     border: 1.5px solid rgba(91,164,177,0.4);
-    font-size: 13.5px; font-weight: 700; color: #5ba4b1;
-    text-decoration: none; letter-spacing: 0.04em;
-    transition: all 0.15s; word-break: keep-all;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    cursor: pointer; transition: all 0.15s; word-break: keep-all;
   }
-  .cta-btn:hover { background: rgba(91,164,177,0.08); }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-gold {
+    flex: 1; padding: 12px; background: none;
+    border: 1.5px solid rgba(200,168,122,0.4);
+    font-size: 13px; font-weight: 700; color: var(--gold);
+    cursor: pointer; transition: all 0.15s; word-break: keep-all;
+  }
+  .btn-gold:hover { background: var(--gold2); }
+  .btn-reset {
+    padding: 12px 18px; background: none;
+    border: 1px solid var(--border); font-size: 12px;
+    color: var(--text3); cursor: pointer; transition: all 0.15s;
+  }
+  .btn-reset:hover { border-color: var(--border2); color: var(--text2); }
 
-  .reset-btn {
-    display: inline-block; margin-top: 12px;
-    font-size: 12px; color: #2a4040; background: none;
-    border: none; cursor: pointer; letter-spacing: 0.05em;
-    text-decoration: underline; text-underline-offset: 3px;
+  /* CTA 섹션 */
+  .cta-box {
+    margin-top: 32px; padding: 24px; text-align: center;
+    border: 1px solid var(--border); background: var(--card);
   }
+  .cta-box p { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 14px; word-break: keep-all; }
+  .cta-link {
+    display: inline-block; padding: 12px 28px;
+    border: 1.5px solid rgba(91,164,177,0.4);
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-decoration: none; letter-spacing: 0.04em; transition: all 0.15s;
+  }
+  .cta-link:hover { background: var(--accent2); }
 
   /* 푸터 */
-  .footer {
-    margin-top: 40px; text-align: center;
-    font-size: 11px; color: #1a2a2a; letter-spacing: 0.1em;
+  footer {
+    text-align: center; margin-top: 48px;
+    font-size: 11px; color: var(--text3); letter-spacing: 0.1em;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="header">
-    <div class="tag">케이코칭컴퍼니 · 솔로프레너 자가진단</div>
-    <h1>효과주의 마인드<br><em>체크리스트</em></h1>
-    <p>완벽한 준비보다 지금 내가 가진 것에서 시작하고 있나요?<br>12가지 항목으로 확인해보세요</p>
-  </div>
+<div class="site-header">
+  <span class="logo">케이코칭컴퍼니 · kcoaching.co.kr</span>
+  <h1>솔로프레너<br><em>자가진단 센터</em></h1>
+  <p>지금 내 상태를 파악하고<br>오늘 바로 실천할 것을 찾아보세요</p>
+</div>
 
-  <div class="score-box">
-    <div class="s-label">현재 점수</div>
-    <div style="text-align: right;">
-      <div class="s-num" id="score-num">0 / 12</div>
-      <div class="s-status" id="score-status">항목을 체크해보세요</div>
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('effectuation', this)">
+    효과주의 마인드
+  </button>
+  <button class="tab-btn" onclick="switchTab('night', this)">
+    밤 루틴
+  </button>
+</nav>
+
+<!-- 탭 1: 효과주의 -->
+<div id="tab-effectuation" class="tab-content active">
+
+  <div class="sec-header">
+    <div>
+      <h2>효과주의 마인드 <em>체크리스트</em></h2>
+      <p>완벽한 준비보다 지금 내가 가진 것에서 시작하고 있나요?</p>
+    </div>
+    <div class="score-display">
+      <span class="s-num" id="e-score">0</span><span class="s-total"> / 12</span>
+      <div class="s-lbl" id="e-lbl">체크해보세요</div>
     </div>
   </div>
 
-  <div class="progress-bar">
-    <div class="progress-fill" id="progress-fill"></div>
+  <div class="prog"><div class="prog-fill" id="e-bar"></div></div>
+
+  <div class="sec-label">👤 WHO I AM — 나는 누구인가</div>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">내가 반복적으로 받는 질문이 무엇인지 알고 있다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">내 경험과 강점을 자원으로 본다 <span class="c-sub">— 스펙·자격증보다</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">"나만 줄 수 있는 것"을 3가지 이상 말할 수 있다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">시장이 원하는 사람이 되려 하지 않는다</span></label>
+
+  <div class="sec-label">📖 WHAT I KNOW — 내가 아는 것</div>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">완벽한 기획서보다 내 경험을 먼저 나누고 있다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">내가 직접 겪은 문제와 해결 과정을 콘텐츠로 만들고 있다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">지식의 빈틈은 실행하면서 채운다 <span class="c-sub">— 준비 중에는 X</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">시장 조사 전에 내가 아는 것을 먼저 정리한다</span></label>
+
+  <div class="sec-label">🤝 WHOM I KNOW — 내가 아는 사람</div>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">첫 클라이언트를 광고보다 지인 네트워크에서 찾았다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">내가 시작한 것을 이미 아는 사람들에게 먼저 알렸다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">내 네트워크 안에서 내가 도울 수 있는 사람을 떠올릴 수 있다</span></label>
+  <label class="c-item" onclick="eCheck(this,'e')"><input type="checkbox"><span class="c-text">불특정 다수보다 이미 나를 아는 사람에게 먼저 제안한다</span></label>
+
+  <div class="result-box" id="e-result">
+    <div class="r-lbl">진단 결과</div>
+    <div class="r-title" id="e-r-title"></div>
+    <div class="r-desc" id="e-r-desc"></div>
+    <div class="r-tip" id="e-r-tip"></div>
   </div>
 
-  <!-- WHO I AM -->
-  <div class="section-label">
-    <span class="s-icon">👤</span>
-    WHO I AM — 나는 누구인가
+  <div class="btn-row">
+    <button class="btn-primary" onclick="window.open('https://forms.gle/4xhuvQUYcM5qV8Mz8','_blank')">1:1 멘탈코칭 상담 신청</button>
+    <button class="btn-reset" onclick="eReset('e', 12, 'e-score', 'e-bar', 'e-lbl', 'e-result')">다시</button>
   </div>
 
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">내가 반복적으로 받는 질문이 무엇인지 알고 있다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">내 경험과 강점을 자원으로 본다 (스펙·자격증보다)</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">"나만 줄 수 있는 것"을 3가지 이상 말할 수 있다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">시장이 원하는 사람이 되려 하지 않는다</span>
-  </label>
-
-  <!-- WHAT I KNOW -->
-  <div class="section-label">
-    <span class="s-icon">📖</span>
-    WHAT I KNOW — 내가 아는 것
+  <div class="cta-box">
+    <p>효과주의 마인드셋, 혼자 적용하기 어렵다면<br>1:1 멘탈코칭으로 함께 찾아드립니다</p>
+    <a class="cta-link" href="https://kcoaching.co.kr/" target="_blank">케이코칭컴퍼니 상담 신청 →</a>
   </div>
-
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">완벽한 기획서보다 내 경험을 먼저 나누고 있다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">내가 직접 겪은 문제와 해결 과정을 콘텐츠로 만들고 있다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">지식의 빈틈은 실행하면서 채운다 (준비 중에는 X)</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">시장 조사 전에 내가 아는 것을 먼저 정리한다</span>
-  </label>
-
-  <!-- WHOM I KNOW -->
-  <div class="section-label">
-    <span class="s-icon">🤝</span>
-    WHOM I KNOW — 내가 아는 사람
-  </div>
-
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">첫 클라이언트를 광고보다 지인 네트워크에서 찾았다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">내가 시작한 것을 이미 아는 사람들에게 먼저 알렸다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">내 네트워크 안에서 내가 도울 수 있는 사람을 떠올릴 수 있다</span>
-  </label>
-  <label class="check-item" onclick="toggleCheck(this)">
-    <input type="checkbox">
-    <span class="item-text">불특정 다수보다 이미 나를 아는 사람에게 먼저 제안한다</span>
-  </label>
-
-  <!-- 결과 박스 -->
-  <div class="result-box" id="result-box">
-    <div class="r-label">진단 결과</div>
-    <div class="r-title" id="r-title"></div>
-    <div class="r-desc" id="r-desc"></div>
-    <div class="r-action" id="r-action"></div>
-  </div>
-
-  <!-- CTA -->
-  <div class="cta-section">
-    <p>효과주의 마인드로<br>1인기업을 시작하고 싶다면</p>
-    <a class="cta-btn" href="https://kcoaching.co.kr" target="_blank">
-      1:1 멘탈코칭 상담 신청 →
-    </a>
-    <br>
-    <button class="reset-btn" onclick="resetAll()">다시 하기</button>
-  </div>
-
-  <div class="footer">케이코칭컴퍼니 · kcoaching.co.kr</div>
 
 </div>
 
+<!-- 탭 2: 밤 루틴 -->
+<div id="tab-night" class="tab-content">
+
+  <div class="sec-header">
+    <div>
+      <h2 class="h2-gold">밤 루틴 <em>체크리스트</em></h2>
+      <p>잠들기 전 5분 — 오늘을 닫고 내일을 설계하세요</p>
+    </div>
+    <div class="score-display">
+      <span class="s-num" id="n-score" style="color: var(--gold);">0</span><span class="s-total"> / 10</span>
+      <div class="s-lbl" id="n-lbl">오늘 밤 체크해보세요</div>
+    </div>
+  </div>
+
+  <div class="prog"><div class="prog-fill gold" id="n-bar"></div></div>
+
+  <div class="sec-label gold">📵 디지털 차단 — 잠들기 30분 전</div>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">모든 알림을 껐다 <span class="c-sub">— SNS, 메시지, 이메일</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">화면을 내려두었다 <span class="c-sub">— 폰 뒤집어 두기</span></span></label>
+
+  <div class="sec-label gold">📓 6칸 노트 — 저녁 3칸</div>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">오늘 가장 컸던 감정을 적었다 <span class="c-sub">— CELL 4</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">오늘의 배움 한 줄을 적었다 <span class="c-sub">— CELL 5</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">내일의 의도를 한 문장 적었다 <span class="c-sub">— CELL 6</span></span></label>
+
+  <div class="sec-label gold">💛 자기 인정 — 오늘을 닫는 의식</div>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">오늘 잘한 것 하나를 떠올렸다 <span class="c-sub">— 작아도 된다</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">자기 비판 없이 하루를 닫았다 <span class="c-sub">— "오늘도 했다"</span></span></label>
+
+  <div class="sec-label gold">🌙 생각의 씨앗 — 내일을 오늘 설계</div>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">내일 집중할 것 하나를 뇌에 심었다 <span class="c-sub">— 폴커 부슈 방식</span></span></label>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">걱정은 노트에 옮겨 적었다 <span class="c-sub">— 머릿속에서 꺼내기</span></span></label>
+
+  <div class="sec-label gold">😴 고요 — 10분 침묵</div>
+  <label class="c-item" onclick="eCheck(this,'n')"><input type="checkbox" class="gold-cb"><span class="c-text">아무것도 하지 않는 10분을 가졌다 <span class="c-sub">— 멍해도 된다</span></span></label>
+
+  <div class="result-box" id="n-result">
+    <div class="r-lbl">오늘 밤 루틴 결과</div>
+    <div class="r-title" id="n-r-title"></div>
+    <div class="r-desc" id="n-r-desc"></div>
+    <div class="r-tip gold" id="n-r-tip"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-gold" onclick="window.open('https://forms.gle/4xhuvQUYcM5qV8Mz8','_blank')">1:1 멘탈코칭 상담 신청</button>
+    <button class="btn-reset" onclick="eReset('n', 10, 'n-score', 'n-bar', 'n-lbl', 'n-result')">다시</button>
+  </div>
+
+  <div class="cta-box">
+    <p>밤 루틴이 습관이 되면<br>솔로프레너의 내일이 달라집니다</p>
+    <a class="cta-link" href="https://kcoaching.co.kr/" target="_blank">케이코칭컴퍼니 상담 신청 →</a>
+  </div>
+
+</div>
+
+<footer>ⓒ 케이코칭컴퍼니 · kcoaching.co.kr</footer>
+
 <script>
-  const TOTAL = 12;
+const eTotals = { e: 12, n: 10 };
+const eCounts = { e: 0, n: 0 };
 
-  function toggleCheck(label) {
-    const cb = label.querySelector('input[type="checkbox"]');
-    cb.checked = !cb.checked;
-    label.classList.toggle('checked', cb.checked);
-    updateScore();
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function eCheck(label, type) {
+  const cb = label.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  const isGold = type === 'n';
+  if (cb.checked) {
+    label.classList.add(isGold ? 'gold-checked' : 'checked');
+  } else {
+    label.classList.remove(isGold ? 'gold-checked' : 'checked');
   }
+  const total = eTotals[type];
+  const items = document.querySelectorAll('#tab-' + (type === 'e' ? 'effectuation' : 'night') + ' input[type=checkbox]');
+  let cnt = 0;
+  items.forEach(i => { if (i.checked) cnt++; });
 
-  function updateScore() {
-    const checked = document.querySelectorAll('.check-item input:checked').length;
-    const pct = Math.round((checked / TOTAL) * 100);
+  const scoreEl = document.getElementById(type + '-score');
+  const barEl = document.getElementById(type + '-bar');
+  const lblEl = document.getElementById(type + '-lbl');
+  const resultEl = document.getElementById(type + '-result');
 
-    document.getElementById('score-num').textContent = checked + ' / ' + TOTAL;
-    document.getElementById('progress-fill').style.width = pct + '%';
+  scoreEl.textContent = cnt;
+  barEl.style.width = Math.round(cnt / total * 100) + '%';
 
-    const scoreNum = document.getElementById('score-num');
-    const status = document.getElementById('score-status');
-    const resultBox = document.getElementById('result-box');
+  if (cnt === 0) { resultEl.style.display = 'none'; lblEl.textContent = type === 'e' ? '체크해보세요' : '오늘 밤 체크해보세요'; return; }
 
-    if (checked === 0) {
-      status.textContent = '항목을 체크해보세요';
-      scoreNum.style.color = '#5ba4b1';
-      resultBox.style.display = 'none';
-      return;
-    }
+  resultEl.style.display = 'block';
+  const r = getResult(type, cnt, total);
+  lblEl.textContent = r.badge;
+  document.getElementById(type + '-r-title').textContent = r.title;
+  document.getElementById(type + '-r-desc').textContent = r.desc;
+  document.getElementById(type + '-r-tip').innerHTML = r.tip;
+}
 
-    resultBox.style.display = 'block';
-
-    const data = getResult(checked);
-    scoreNum.style.color = data.color;
-    status.textContent = data.badge;
-    document.getElementById('r-title').textContent = data.title;
-    document.getElementById('r-desc').textContent = data.desc;
-    document.getElementById('r-action').innerHTML = data.action;
-    resultBox.style.borderColor = data.borderColor;
+function getResult(type, n, total) {
+  if (type === 'e') {
+    if (n <= 4) return { badge: '인과주의 성향', title: '준비가 먼저인 인과주의 성향', desc: '완벽한 준비를 기다리는 패턴이 강합니다. 지금 내가 가진 것에서 시작하는 연습이 필요해요.', tip: '<strong>오늘 바로</strong> — "나만 줄 수 있는 것 3가지"를 종이에 써보세요' };
+    if (n <= 8) return { badge: '전환 중', title: '효과주의로 전환 중', desc: '절반은 이미 효과주의적으로 움직이고 있어요. 체크 못 한 항목 하나씩 실천해보세요.', tip: '<strong>다음 단계</strong> — 오늘 당장 할 수 있는 항목 하나를 골라 실행하세요' };
+    if (n <= 11) return { badge: '효과주의 실행자', title: '효과주의 실행자', desc: '지금 가진 것에서 출발하는 방식을 잘 실천하고 있어요. 멘탈을 더 단단하게 받쳐주면 오래 갑니다.', tip: '<strong>잘 하고 있어요</strong> — 멘탈 기반을 코칭으로 더 견고하게 만들어보세요' };
+    return { badge: '효과주의 마스터', title: '효과주의 마스터', desc: '12개 모두 체크했어요. 준비보다 실행, 예측보다 적응 — 1인 창업의 핵심 마인드 완성입니다.', tip: '<strong>다음 단계</strong> — 이 마인드를 번아웃 없이 유지하는 멘탈 기반을 만드세요' };
+  } else {
+    if (n <= 3) return { badge: '시작 단계', title: '오늘 시작했어요', desc: '완벽하지 않아도 됩니다. 한 가지만 꾸준히 하는 것이 아무것도 안 하는 것보다 훨씬 강합니다.', tip: '<strong>내일 밤</strong> — 오늘 체크한 항목 하나만 다시 해보세요' };
+    if (n <= 6) return { badge: '절반 달성', title: '꽤 잘 하고 있어요', desc: '절반 이상 체크했어요. 나머지 항목들을 하나씩 추가하면 내일 아침이 달라집니다.', tip: '<strong>추가해볼 것</strong> — 6칸 노트 저녁 3칸이 가장 효과가 커요' };
+    if (n <= 9) return { badge: '거의 완성', title: '오늘 밤 루틴 잘 지켰어요', desc: '뇌가 이미 회복 모드로 들어가고 있어요. 내일 아침이 오늘보다 가벼울 거예요.', tip: '<strong>잘 하고 있어요</strong> — 3주만 지속하면 습관이 됩니다' };
+    return { badge: '밤 루틴 완성', title: '오늘 밤 루틴 완성', desc: '10개 모두 체크했어요. 폴커 부슈가 말한 밤의 설계자 그 자체입니다. 내일을 이미 오늘 밤 만들었어요.', tip: '<strong>완벽해요</strong> — 이 루틴을 멘탈 코칭과 연결하면 번아웃이 줄어듭니다' };
   }
+}
 
-  function getResult(n) {
-    if (n <= 4) return {
-      badge: '인과주의 성향',
-      color: '#c87878',
-      borderColor: 'rgba(200,120,120,0.25)',
-      title: '준비가 먼저인 인과주의 성향',
-      desc: '완벽한 준비를 기다리는 패턴이 강합니다. 지금 당장 시작하지 못하는 이유가 정보 부족이 아니라 확신 부족일 수 있어요.',
-      action: '<strong>지금 바로 해보기</strong> — "나만 줄 수 있는 것 3가지"를 종이에 써보세요. 그게 사업의 첫 번째 자원입니다.'
-    };
-    if (n <= 8) return {
-      badge: '전환 중',
-      color: '#c8a87a',
-      borderColor: 'rgba(200,168,122,0.25)',
-      title: '효과주의로 전환 중',
-      desc: '절반은 효과주의적으로 움직이고 있어요. 아직 체크하지 못한 항목들을 하나씩 실천에 옮기면 리스크가 줄어듭니다.',
-      action: '<strong>다음 단계</strong> — 체크 못 한 항목 중 오늘 당장 할 수 있는 것 하나를 골라 실행하세요.'
-    };
-    if (n <= 11) return {
-      badge: '효과주의 실행자',
-      color: '#5ba4b1',
-      borderColor: 'rgba(91,164,177,0.25)',
-      title: '효과주의 실행자',
-      desc: '이미 지금 가진 것에서 출발하는 방식을 잘 실천하고 있어요. 남은 항목까지 채우면 1인 창업의 리스크를 더 줄일 수 있습니다.',
-      action: '<strong>잘 하고 있어요</strong> — 지금 패턴을 멘탈로 단단하게 받쳐주면 더 오래, 더 잘 갈 수 있습니다.'
-    };
-    return {
-      badge: '효과주의 마스터',
-      color: '#3dbdbd',
-      borderColor: 'rgba(61,189,189,0.3)',
-      title: '효과주의 마스터',
-      desc: '12개 모두 체크했어요. 준비보다 실행, 예측보다 적응 — 1인 창업의 핵심 마인드를 완전히 갖추고 있습니다.',
-      action: '<strong>다음 단계</strong> — 이 마인드를 멘탈 기반으로 더 단단하게 만들면 번아웃 없이 오래 갈 수 있습니다.'
-    };
-  }
-
-  function resetAll() {
-    document.querySelectorAll('.check-item').forEach(label => {
-      label.classList.remove('checked');
-      label.querySelector('input').checked = false;
-    });
-    document.getElementById('score-num').textContent = '0 / 12';
-    document.getElementById('score-num').style.color = '#5ba4b1';
-    document.getElementById('score-status').textContent = '항목을 체크해보세요';
-    document.getElementById('progress-fill').style.width = '0%';
-    document.getElementById('result-box').style.display = 'none';
-  }
+function eReset(type, total, scoreId, barId, lblId, resultId) {
+  const tabId = type === 'e' ? 'effectuation' : 'night';
+  const cls = type === 'e' ? 'checked' : 'gold-checked';
+  document.querySelectorAll('#tab-' + tabId + ' .c-item').forEach(l => {
+    l.classList.remove(cls);
+    l.querySelector('input').checked = false;
+  });
+  document.getElementById(scoreId).textContent = '0';
+  document.getElementById(barId).style.width = '0%';
+  document.getElementById(lblId).textContent = type === 'e' ? '체크해보세요' : '오늘 밤 체크해보세요';
+  document.getElementById(resultId).style.display = 'none';
+}
 </script>
 </body>
 </html>
